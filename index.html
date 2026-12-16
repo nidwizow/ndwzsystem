@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>ndwz system · облік для бізнесу</title>
+<meta name="description" content="ndwz system — універсальний облік продажів, записів і замовлень для вашого бізнесу">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0e'/%3E%3Cpath d='M12 52L18 16H28L38 38L41 16H51L45 52H35L25 30L22 52Z' fill='%23e8e8ee'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#060608;--tx:#f2f2f5;--mut:#8b8b98;--br:rgba(255,255,255,.09);--gl:linear-gradient(160deg,rgba(255,255,255,.065),rgba(255,255,255,.015));--ok:#3ddc84;--okbg:rgba(61,220,132,.13);--bad:#ff7070;--badbg:rgba(255,112,112,.13);--sil:linear-gradient(180deg,#fff 20%,#8c8c99)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--tx);font:15px/1.4 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(800px 520px at 88% -6%,rgba(255,255,255,.10),transparent),radial-gradient(640px 420px at -5% 105%,rgba(130,130,150,.14),transparent),var(--bg);background-attachment:fixed;min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#0b0b0f;z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:rgba(11,11,15,.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom:1px solid var(--br)}
+.brand{display:flex;align-items:center;gap:12px;padding:12px 16px 4px}
+.logo{width:42px;height:42px;flex:none;filter:drop-shadow(0 2px 10px rgba(255,255,255,.22))}
+.bn{font-weight:800;font-size:20px;letter-spacing:-.03em;line-height:1.1}.bn em{font-style:normal;font-weight:600;color:var(--mut)}
+.bs{font-size:12px;color:var(--mut);margin-top:2px}
+nav{display:flex;gap:4px;padding:6px 10px 10px;overflow-x:auto}
+nav button{flex:0 0 auto;display:flex;align-items:center;gap:8px;white-space:nowrap;border:1px solid transparent;background:none;color:var(--mut);padding:9px 13px;border-radius:12px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:.15s}
+nav button:hover{color:var(--tx)}
+nav button.on{background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.06));border-color:var(--br);color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.ic{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+main{max-width:820px;margin:0 auto;padding:20px 12px 40px}
+section{display:none}section.on{display:block}
+.hero{margin:0 0 18px}.hero .hl{display:block;font-size:clamp(28px,6vw,42px);font-weight:800;letter-spacing:-.035em;line-height:1.05;background:var(--sil);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero small{display:block;color:var(--mut);margin-top:6px;font-size:14px}
+.card,.kpi{background:var(--gl);border:1px solid var(--br);border-radius:20px;box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06)}
+.card{padding:18px;margin-bottom:12px}
+.card h2{font-size:11px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.09em;margin:0 0 14px}
+.card p{margin:0 0 10px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:12px}
+.kpi{padding:14px 16px}
+.kpi.ik{display:flex;align-items:center;gap:12px}
+.ki{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:none;background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.03));border:1px solid var(--br);color:#fff}
+.kpi small{display:block;color:var(--mut);font-size:12px;font-weight:600}.kpi b{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form .w{grid-column:1/-1}.hid{display:none!important}
+label{font-size:12px;font-weight:700;color:var(--mut);display:block;margin-bottom:5px}
+input,select,textarea{width:100%;padding:12px 13px;border:1px solid var(--br);border-radius:14px;background:rgba(255,255,255,.04);color:var(--tx);font:inherit}
+input::placeholder,textarea::placeholder{color:#5f5f6b}
+input:focus,select:focus,textarea:focus{outline:0;border-color:rgba(255,255,255,.5);box-shadow:0 0 0 4px rgba(255,255,255,.08)}
+select option{background:#15151b;color:#f2f2f5}
+textarea{min-height:90px;font-size:12px}
+.btn{border:0;background:linear-gradient(180deg,#fff,#c9c9d3);color:#0a0a0e;padding:14px 18px;border-radius:99px;font:inherit;font-weight:800;cursor:pointer;width:100%;box-shadow:0 10px 28px rgba(255,255,255,.14),inset 0 -2px 0 rgba(0,0,0,.12);transition:.15s}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:none}
+.btn.sec{background:rgba(255,255,255,.07);color:var(--tx);border:1px solid var(--br);box-shadow:none}
+.btn.dng{background:var(--badbg);color:var(--bad);box-shadow:none}
+.prev{grid-column:1/-1;background:rgba(255,255,255,.06);border:1px solid var(--br);padding:11px 14px;border-radius:14px;font-weight:800}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 8px;border-top:1px solid var(--br);border-radius:14px;transition:.15s}
+.row:first-of-type{border-top:0}.row:hover{background:rgba(255,255,255,.03)}
+.main{flex:1 1 150px;min-width:0}.main small{display:block;color:var(--mut)}
+.amt{font-weight:800}.in{color:var(--ok)}.out{color:var(--bad)}
+.row select{width:auto;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700;background:rgba(255,255,255,.08);color:var(--tx)}
+.pill{border:0;border-radius:99px;padding:7px 13px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.pill.paid{background:var(--okbg);color:var(--ok)}.pill.unpaid{background:var(--badbg);color:var(--bad)}
+.tag{background:rgba(255,255,255,.09);color:var(--tx);border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700}.tag.low{background:var(--badbg);color:var(--bad)}
+.x{border:0;background:none;color:var(--mut);cursor:pointer;font-size:16px;padding:4px 8px}.x:hover{color:var(--bad)}
+.empty{color:var(--mut);text-align:center;padding:22px 0}
+.bar{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:13px}
+.bar span:first-child{flex:0 0 36%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .t{flex:1}.bar i{display:block;height:10px;border-radius:6px;background:linear-gradient(90deg,#5d5d6a,#fff);min-width:2px;box-shadow:0 0 14px rgba(255,255,255,.18)}
+.bar span:last-child{flex:0 0 auto;font-weight:700}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.ty{border:1px solid var(--br);background:rgba(255,255,255,.04);color:var(--tx);border-radius:16px;padding:14px 8px;font:inherit;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px}
+.ty span{font-size:24px}.ty.sel{border-color:#fff;background:rgba(255,255,255,.12);box-shadow:0 0 0 3px rgba(255,255,255,.08)}
+.row2{display:flex;gap:8px;flex-wrap:wrap}.row2 .btn{flex:1 1 140px}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:18px 0 0}
+.locked header,.locked main{display:none}
+#auth{display:none;min-height:100vh;place-items:center;padding:24px 16px}
+.locked #auth{display:grid}
+.authbox{width:100%;max-width:400px;background:var(--gl);border:1px solid var(--br);border-radius:24px;padding:28px 22px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.authbox .logo{width:68px;height:68px;display:block;margin:0 auto 14px}
+.authbox h1{font-size:28px;font-weight:800;letter-spacing:-.03em;text-align:center;margin:0 0 8px;background:var(--sil);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ap{text-align:center;color:var(--mut);margin:0 0 18px}
+.msg{color:var(--bad);min-height:1.2em;font-size:13px}
+.who{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut);text-align:right}
+.who button{border:1px solid var(--br);background:rgba(255,255,255,.06);color:var(--tx);border-radius:99px;padding:6px 12px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+@media(min-width:900px){
+ body::before{display:none}
+ header{position:fixed;left:0;top:0;bottom:0;width:248px;z-index:9;background:linear-gradient(180deg,#111116,#08080b);border:0;border-right:1px solid var(--br);padding:10px 0}
+ .brand{padding:18px 20px 22px}
+ nav{flex-direction:column;overflow:visible;padding:0 12px;gap:6px}
+ nav button{padding:12px 14px;font-size:15px}
+ main{max-width:none;margin:0 0 0 248px;padding:32px 36px 48px}
+ main>section,main>footer{max-width:900px}
+ .brand{flex-wrap:wrap}.who{margin:12px 0 0;width:100%;justify-content:space-between}
+}
+</style>
+</head>
+<body class="locked">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="nm" gradientUnits="userSpaceOnUse" x1="6" y1="14" x2="54" y2="58"><stop offset="0" stop-color="#fff"/><stop offset=".42" stop-color="#bcbcc9"/><stop offset=".6" stop-color="#6c6c79"/><stop offset="1" stop-color="#ececf3"/></linearGradient><linearGradient id="nm2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8b8b98"/><stop offset="1" stop-color="#fff"/></linearGradient><g id="nlogo"><path d="M6 58L14 14H26L38 40L42 14H54L46 58H34L22 32L18 58Z" fill="url(#nm)"/><path d="M14 14H26L29 21H17Z" fill="#fff" opacity=".6"/><path d="M42 14H54L53 21H41Z" fill="#fff" opacity=".45"/><path d="M26 14L38 40L35 40L23 14Z" fill="#000" opacity=".18"/><path d="M43 12L59 3M51 3H59V11" stroke="url(#nm2)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></defs></svg>
+<div id="auth"><div class="authbox">
+<svg class="logo" viewBox="0 0 64 64" role="img" aria-label="ndwz system"><use href="#nlogo"/></svg>
+<h1 class="hl" id="aT">Вхід</h1>
+<p id="aP" class="ap"></p>
+<div class="form">
+<div class="w"><label>Логін</label><input id="aLogin" autocomplete="username" autocapitalize="off" spellcheck="false"></div>
+<div class="w"><label>Пароль</label><input id="aPass" type="password" autocomplete="current-password"></div>
+<div class="w"><button class="btn" id="aGo">Увійти</button></div>
+<div class="w"><p id="aMsg" class="msg" style="text-align:center"></p></div>
+</div></div></div>
+
+<header>
+<div class="brand"><svg class="logo" viewBox="0 0 64 64" role="img" aria-label="ndwz system"><use href="#nlogo"/></svg><div><div class="bn">ndwz <em>system</em></div><div class="bs" id="bs">Облік для бізнесу</div></div><div class="who"><span id="whoT"></span><button id="logout">Вийти</button></div></div>
+<nav id="tabs">
+<button data-t="home" class="on"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Головна</span></button>
+<button data-t="recs"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l3 12h11l2-8H6"/></svg><span>Операції</span></button>
+<button data-t="items"><svg class="ic" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span>Каталог</span></button>
+<button data-t="clients"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14c2.8 0 4.5 1.8 4.5 4.5"/></svg><span>Клієнти</span></button>
+<button data-t="cash"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/></svg><span>Каса</span></button>
+<button data-t="stats"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="16" y="3" width="4" height="17" rx="1"/></svg><span>Статистика</span></button>
+<button data-t="set"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg><span>Ще</span></button>
+</nav>
+</header>
+<main>
+
+<section id="home">
+<div id="hi" class="hero"></div>
+<div class="grid">
+<div class="kpi ik"><div class="ki"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l3 12h11l2-8H6"/></svg></div><div><small>Сьогодні</small><b id="hDay"></b></div></div>
+<div class="kpi ik"><div class="ki"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="16" y="3" width="4" height="17" rx="1"/></svg></div><div><small>Цього місяця</small><b id="hMon"></b></div></div>
+<div class="kpi ik"><div class="ki"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><small>Очікує оплати</small><b id="hDebt" class="out"></b></div></div>
+<div class="kpi ik"><div class="ki"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/></svg></div><div><small>Баланс каси</small><b id="hBal"></b></div></div>
+</div>
+<button class="btn" id="hNew" style="margin-bottom:12px"></button>
+<div class="card" id="hLow"><h2>⚠️ Закінчується на складі</h2><div id="hLowL"></div></div>
+<div class="card"><h2 id="hListT"></h2><div id="hList"></div></div>
+</section>
+
+<section id="recs">
+<div class="card"><h2 id="rT"></h2>
+<div class="form">
+<div class="w"><label id="rItemL"></label><input id="rName" list="plist" placeholder="Почніть вводити назву" autocomplete="off"></div>
+<datalist id="plist"></datalist>
+<div class="w"><label>Клієнт</label><input id="rClient" placeholder="Ім’я або компанія"></div>
+<div class="w"><label>Контакт (телефон / нік)</label><input id="rContact" placeholder="Необов’язково"></div>
+<div><label>Ціна</label><input id="rPrice" type="number" min="0" step="any" inputmode="decimal"></div>
+<div><label>Кількість</label><input id="rQty" type="number" min="0" step="any" value="1" inputmode="decimal"></div>
+<div><label>Знижка, %</label><input id="rDisc" type="number" min="0" max="100" step="any" value="0" inputmode="decimal"></div>
+<div><label>Дата</label><input id="rDate" type="date"></div>
+<div id="rTimeW"><label>Час</label><input id="rTime" type="time"></div>
+<div><label>Оплата</label><select id="rPaid"><option value="0">Ще не оплачено</option><option value="1">Оплачено одразу</option></select></div>
+<div class="prev">Сума: <span id="rSum"></span></div>
+<div class="w"><button class="btn" id="rAdd">Додати</button></div>
+</div></div>
+<div class="card"><h2 id="rListT"></h2>
+<input id="rQ" placeholder="🔍 Пошук за назвою або клієнтом" style="margin-bottom:8px">
+<div id="rList"></div></div>
+</section>
+
+<section id="items">
+<div class="card"><h2>Додати в каталог</h2>
+<div class="form">
+<div class="w"><label id="iNameL"></label><input id="iName" placeholder="Назва"></div>
+<div><label>Ціна</label><input id="iPrice" type="number" min="0" step="any" inputmode="decimal"></div>
+<div id="iStockW"><label>Залишок на складі</label><input id="iStock" type="number" min="0" step="any" inputmode="decimal" placeholder="Необов’язково"></div>
+<div class="w"><button class="btn" id="iAdd">Додати</button></div>
+</div></div>
+<div class="card"><h2>Каталог і ціни</h2><div id="iList"></div></div>
+</section>
+
+<section id="clients"><div class="card"><h2>Ваші клієнти</h2><div id="cliList"></div></div></section>
+
+<section id="cash">
+<div class="grid"><div class="kpi"><small>Баланс</small><b id="kBal"></b></div><div class="kpi"><small>Надходження</small><b id="kIn" class="in"></b></div><div class="kpi"><small>Витрати</small><b id="kOut" class="out"></b></div></div>
+<div class="card"><h2>Нова операція в касі</h2>
+<div class="form">
+<div><label>Тип</label><select id="cType"><option value="in">Надходження</option><option value="out">Витрата</option></select></div>
+<div><label>Сума</label><input id="cAmt" type="number" min="0" step="any" inputmode="decimal"></div>
+<div class="w"><label>Коментар</label><input id="cNote" placeholder="Напр. оренда, закупівля, чайові"></div>
+<div class="w"><button class="btn" id="cAdd">Записати</button></div>
+</div></div>
+<div class="card"><h2>Журнал каси</h2><div id="cList"></div></div>
+</section>
+
+<section id="stats"><div id="sBody"></div></section>
+
+<section id="set">
+<div class="card"><h2 id="setT">Налаштування</h2>
+<p id="setP" class="hid">Вітаємо в ndwz system! Оберіть напрямок бізнесу — програма підлаштується під нього.</p>
+<div class="form">
+<div class="w"><label>Назва вашого бізнесу</label><input id="sName" placeholder="Напр. Barber Studio"></div>
+<div class="w"><label>Напрямок</label><div class="types" id="types"></div></div>
+<div><label>Валюта</label><select id="sCur"><option>₴</option><option>$</option><option>€</option><option>zł</option><option>£</option></select></div>
+<div id="demoW" class="hid"><label>Приклади в каталозі</label><select id="sDemo"><option value="1">Додати приклади</option><option value="0">Почати з порожнього</option></select></div>
+<div class="w"><button class="btn" id="sSave">Зберегти</button></div>
+</div></div>
+<div class="card hid" id="accCard"><h2>Доступи для користувачів</h2>
+<p>Створюйте логіни й видавайте їх покупцям. Підприємець працює зі своїми даними, власник додатково керує доступами.</p>
+<div class="form">
+<div><label>Логін</label><input id="uLogin" placeholder="напр. barber_oleh" autocapitalize="off" spellcheck="false"></div>
+<div><label>Роль</label><select id="uRole"><option value="user">Підприємець</option><option value="owner">Власник</option></select></div>
+<div class="w"><label>Пароль</label><input id="uPass" spellcheck="false"></div>
+<div class="w row2"><button class="btn sec" id="uGen">🎲 Інший пароль</button><button class="btn" id="uAdd">Створити доступ</button></div>
+<div class="w"><p id="uMsg" class="msg" style="margin:0"></p></div>
+</div>
+<div id="uNew" class="prev hid" style="white-space:pre-wrap;font-weight:600;margin-top:8px"></div>
+<button class="btn sec hid" id="uCopy" style="margin-top:8px">Скопіювати дані для покупця</button>
+<h2 style="margin-top:20px">Видані доступи</h2>
+<div id="uList"></div>
+<h2 style="margin-top:20px">Публікація доступів</h2>
+<p id="pubS"></p>
+<p>Щоб зміни (нові й видалені логіни) почали діяти для покупців: у GitHub створіть або відкрийте файл <b>access.json</b> поруч з index.html, вставте туди цей текст і натисніть Commit. Діє приблизно за 1–2 хвилини.</p>
+<textarea id="pubJ" readonly></textarea>
+<button class="btn sec" id="pubCopy" style="margin-top:8px">Скопіювати access.json</button>
+</div>
+<div class="card" id="bkCard"><h2>Дані та резервна копія</h2>
+<p>Усе зберігається у вашому браузері на цьому пристрої. Робіть копію, щоб перенести дані або не втратити їх.</p>
+<textarea id="bk" placeholder="Тут з’явиться копія даних. Для відновлення вставте її сюди."></textarea>
+<div class="row2" style="margin-top:10px"><button class="btn sec" id="bkOut">Створити копію</button><button class="btn sec" id="bkIn">Відновити з тексту</button><button class="btn dng" id="bkReset">Стерти всі дані</button></div>
+<p id="bkMsg" style="margin:10px 0 0"></p>
+</div>
+</section>
+
+<footer>ndwz system · від nidwizow design</footer>
+</main>
+<script>
+const P={
+goods:{ic:"🛍️",n:"Товарний бізнес",rec:"Продажі",nw:"Новий продаж",item:"Товар",stock:1,time:0,st:["Нове","Відправлено","Виконано"],demo:[["Футболка",600,20],["Кружка",250,30]]},
+barber:{ic:"💈",n:"Барбершоп / салон",rec:"Записи",nw:"Новий запис",item:"Послуга",stock:0,time:1,st:["Записано","Прийшов","Скасовано"],demo:[["Стрижка",400],["Борода",250],["Стрижка + борода",600]]},
+online:{ic:"💻",n:"Онлайн-послуги",rec:"Замовлення",nw:"Нове замовлення",item:"Послуга",stock:0,time:0,st:["Нове","В роботі","Виконано"],demo:[["Консультація",800],["Проєкт під ключ",5000]]},
+food:{ic:"🍽️",n:"Кафе / їжа",rec:"Продажі",nw:"Новий продаж",item:"Позиція меню",stock:0,time:0,st:["Нове","Готується","Видано"],demo:[["Кава",60],["Круасан",70]]},
+creative:{ic:"🎨",n:"Дизайн / креатив",rec:"Замовлення",nw:"Нове замовлення",item:"Послуга",stock:0,time:0,st:["Нове","В роботі","На правках","Виконано"],demo:[["Логотип",8000],["Банер",1200]]},
+other:{ic:"⚙️",n:"Інший бізнес",rec:"Операції",nw:"Нова операція",item:"Товар / послуга",stock:0,time:0,st:["Нове","В роботі","Виконано"],demo:[]}
+};
+let K="ndwz_system_v1_guest";
+let D={cfg:{name:"",type:"other",cur:"₴",setup:false},items:[],recs:[],cash:[]};
+function loadData(login,role){
+  K="ndwz_system_v1_u_"+login;D={cfg:{},items:[],recs:[],cash:[]};
+  try{
+    let raw=localStorage.getItem(K);
+    if(!raw&&role==="owner"){const old=localStorage.getItem("ndwz_system_v1");if(old){raw=old;localStorage.setItem(K,old);localStorage.removeItem("ndwz_system_v1")}}
+    const s=JSON.parse(raw||"null");if(s&&s.cfg)D=Object.assign(D,s);
+  }catch(e){}
+  D.cfg=Object.assign({name:"",type:"other",cur:"₴",setup:false},D.cfg);
+}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pr=()=>P[D.cfg.type]||P.other;
+const fmt=n=>new Intl.NumberFormat("uk-UA",{maximumFractionDigits:2}).format(n||0)+"\u00a0"+D.cfg.cur;
+const sum=o=>(+o.qty||0)*(+o.price||0)*(1-(+o.disc||0)/100);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}render()};
+const isOpen=r=>{const s=pr().st;return pr().time?r.status===s[0]:r.status!==s[s.length-1]};
+const when=r=>(r.date||"")+(r.time?" "+r.time:"");
+
+function labels(){
+  const p=pr();
+  $("#bs").textContent=D.cfg.name||"Облік для бізнесу";
+  document.querySelector("[data-t=recs] span").textContent=p.rec;
+  $("#rT").textContent=p.nw;$("#rListT").textContent="Усі: "+p.rec.toLowerCase();
+  $("#rItemL").textContent=p.item;$("#iNameL").textContent=p.item;
+  $("#rTimeW").classList.toggle("hid",!p.time);$("#iStockW").classList.toggle("hid",!p.stock);
+  $("#hNew").textContent="＋ "+p.nw;
+  $("#hListT").textContent=p.time?"Найближчі записи":"Останні операції";
+  $("#hi").innerHTML=`<span class="hl">${esc(D.cfg.name||"Твій бізнес")}</span><small>Записи, клієнти та аналітика в одному місці</small>`;
+}
+function rowS(r){return `<div class="row"><div class="main"><b>${esc(r.name)}</b>${r.qty!=1?" × "+esc(r.qty):""}<small>${esc(r.client||"Без клієнта")} · ${esc(when(r))}</small></div><div class="amt">${fmt(sum(r))}</div></div>`}
+function bars(map,n){
+  const e=Object.entries(map).sort((a,b)=>b[1]-a[1]).slice(0,n);
+  if(!e.length)return `<div class="empty">Немає даних</div>`;
+  const mx=Math.max(...e.map(x=>x[1]))||1;
+  return e.map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><span class="t"><i style="width:${Math.max(2,v/mx*100)}%"></i></span><span>${fmt(v)}</span></div>`).join("");
+}
+const cashTot=t=>D.cash.filter(c=>c.type===t).reduce((a,c)=>a+(+c.amount||0),0);
+
+function render(){
+  labels();const p=pr(),t=today();
+  /* home */
+  const R=D.recs;
+  $("#hDay").textContent=fmt(R.filter(r=>r.date===t).reduce((a,r)=>a+sum(r),0));
+  $("#hMon").textContent=fmt(R.filter(r=>(r.date||"").slice(0,7)===t.slice(0,7)).reduce((a,r)=>a+sum(r),0));
+  $("#hDebt").textContent=fmt(R.filter(r=>!r.paid).reduce((a,r)=>a+sum(r),0));
+  $("#hBal").textContent=fmt(cashTot("in")-cashTot("out"));
+  const low=D.items.filter(i=>i.stock!=null&&i.stock<=3);
+  $("#hLow").classList.toggle("hid",!low.length);
+  $("#hLowL").innerHTML=low.map(i=>`<div class="row"><div class="main"><b>${esc(i.name)}</b></div><span class="tag low">залишилось ${esc(i.stock)}</span></div>`).join("");
+  const home=p.time?R.filter(r=>isOpen(r)&&r.date>=t).sort((a,b)=>when(a).localeCompare(when(b))).slice(0,5):[...R].sort((a,b)=>(b.created||0)-(a.created||0)).slice(0,5);
+  $("#hList").innerHTML=home.length?home.map(rowS).join(""):`<div class="empty">Поки порожньо — додайте перший запис</div>`;
+  /* records */
+  $("#plist").innerHTML=D.items.map(i=>`<option value="${esc(i.name)}">`).join("");
+  const q=$("#rQ").value.trim().toLowerCase();
+  const L=[...R].filter(r=>!q||(r.name+" "+(r.client||"")).toLowerCase().includes(q)).sort((a,b)=>when(b).localeCompare(when(a))||(b.created||0)-(a.created||0));
+  $("#rList").innerHTML=L.length?L.map(r=>{const st=p.st.includes(r.status)?p.st:[...p.st,r.status];return `<div class="row" data-id="${esc(r.id)}">
+   <div class="main"><b>${esc(r.name)}</b>${r.qty!=1?" × "+esc(r.qty):""}<small>${esc(r.client||"Без клієнта")}${r.contact?" · "+esc(r.contact):""} · ${esc(when(r))}${+r.disc?" · −"+esc(r.disc)+"%":""}</small></div>
+   <div class="amt">${fmt(sum(r))}</div>
+   <select data-st>${st.map(s=>`<option${s===r.status?" selected":""}>${esc(s)}</option>`).join("")}</select>
+   <button class="pill ${r.paid?"paid":"unpaid"}" data-pay>${r.paid?"Оплачено":"Не оплачено"}</button>
+   <button class="x" data-del title="Видалити">✕</button></div>`}).join(""):`<div class="empty">Нічого не знайдено</div>`;
+  /* catalog */
+  const IL=[...D.items].sort((a,b)=>a.name.localeCompare(b.name,"uk"));
+  $("#iList").innerHTML=IL.length?IL.map(i=>`<div class="row" data-id="${esc(i.id)}"><div class="main"><b>${esc(i.name)}</b></div>${i.stock!=null?`<span class="tag${i.stock<=3?" low":""}">залишок ${esc(i.stock)}</span>`:""}<div class="amt">${fmt(i.price)}</div><button class="x" data-del title="Видалити">✕</button></div>`).join(""):`<div class="empty">Каталог порожній — додайте першу позицію</div>`;
+  /* clients */
+  const C={};R.forEach(r=>{const k=(r.client||"").trim();if(!k)return;const c=C[k]||(C[k]={n:k,c:"",cnt:0,sum:0,debt:0,last:""});c.cnt++;c.sum+=sum(r);if(!r.paid)c.debt+=sum(r);if(r.contact)c.c=r.contact;if((r.date||"")>c.last)c.last=r.date||""});
+  const CL=Object.values(C).sort((a,b)=>b.sum-a.sum);
+  $("#cliList").innerHTML=CL.length?CL.map(c=>`<div class="row"><div class="main"><b>${esc(c.n)}</b><small>${esc(c.c||"без контакту")} · ${c.cnt} шт. · остання ${esc(c.last)}</small></div><div class="amt">${fmt(c.sum)}</div>${c.debt?`<span class="tag low">борг ${fmt(c.debt)}</span>`:""}</div>`).join(""):`<div class="empty">Клієнти з’являться, коли ви вкажете їх в операціях</div>`;
+  /* cash */
+  $("#kIn").textContent=fmt(cashTot("in"));$("#kOut").textContent=fmt(cashTot("out"));$("#kBal").textContent=fmt(cashTot("in")-cashTot("out"));
+  const CC=[...D.cash].sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.created||0)-(a.created||0));
+  $("#cList").innerHTML=CC.length?CC.map(c=>`<div class="row" data-id="${esc(c.id)}"><div class="main"><b>${esc(c.note||(c.type==="in"?"Надходження":"Витрата"))}</b><small>${esc(c.date||"")}</small></div><div class="amt ${c.type==="in"?"in":"out"}">${c.type==="in"?"+":"−"}${fmt(c.amount)}</div><button class="x" data-del title="Видалити">✕</button></div>`).join(""):`<div class="empty">Операцій ще немає</div>`;
+  /* stats */
+  const tot=R.reduce((a,r)=>a+sum(r),0),paid=R.filter(r=>r.paid).reduce((a,r)=>a+sum(r),0),n=R.length;
+  const byI={},byM={},byS={},byC={};
+  R.forEach(r=>{byI[r.name]=(byI[r.name]||0)+sum(r);const m=(r.date||"").slice(0,7)||"—";byM[m]=(byM[m]||0)+sum(r);byS[r.status]=(byS[r.status]||0)+1;if(r.client)byC[r.client]=(byC[r.client]||0)+sum(r)});
+  const mon=Object.fromEntries(Object.entries(byM).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,6));
+  $("#sBody").innerHTML=`<div class="grid">
+   <div class="kpi"><small>Всього записів</small><b>${n}</b></div>
+   <div class="kpi"><small>Обіг</small><b>${fmt(tot)}</b></div>
+   <div class="kpi"><small>Оплачено</small><b class="in">${fmt(paid)}</b></div>
+   <div class="kpi"><small>Очікує оплати</small><b class="out">${fmt(tot-paid)}</b></div>
+   <div class="kpi"><small>Середній чек</small><b>${fmt(n?tot/n:0)}</b></div>
+   <div class="kpi"><small>Прибуток (каса)</small><b>${fmt(cashTot("in")-cashTot("out"))}</b></div></div>
+   <div class="card"><h2>Топ позицій за виручкою</h2>${bars(byI,6)}</div>
+   <div class="card"><h2>Топ клієнтів</h2>${bars(byC,5)}</div>
+   <div class="card"><h2>Виручка по місяцях</h2>${bars(mon,6)}</div>
+   <div class="card"><h2>За статусом</h2>${[...new Set([...p.st,...Object.keys(byS)])].map(s=>`<div class="bar"><span>${esc(s)}</span><span class="t"></span><span>${byS[s]||0}</span></div>`).join("")}</div>`;
+}
+
+/* navigation */
+function go(t){
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+  document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===t));scrollTo(0,0);
+}
+$("#tabs").onclick=e=>{const b=e.target.closest("button");if(b&&D.cfg.setup)go(b.dataset.t)};
+$("#hNew").onclick=()=>{go("recs");$("#rName").focus()};
+
+/* settings / onboarding */
+let selT=D.cfg.type;
+function types(){$("#types").innerHTML=Object.keys(P).map(k=>`<button class="ty${k===selT?" sel":""}" data-ty="${k}"><span>${P[k].ic}</span>${P[k].n}</button>`).join("")}
+$("#types").onclick=e=>{const b=e.target.closest("[data-ty]");if(b){selT=b.dataset.ty;types()}};
+function setupView(){
+  const first=!D.cfg.setup;
+  $("#tabs").classList.toggle("hid",first);$("#bkCard").classList.toggle("hid",first);$("#accCard").classList.toggle("hid",first||!ME||ME.role!=="owner");
+  $("#setP").classList.toggle("hid",!first);$("#demoW").classList.toggle("hid",!first);
+  $("#setT").textContent=first?"Початок роботи":"Налаштування";$("#sSave").textContent=first?"Почати роботу":"Зберегти";
+  $("#sName").value=D.cfg.name;$("#sCur").value=D.cfg.cur;selT=D.cfg.type;types();
+}
+$("#sSave").onclick=()=>{
+  const first=!D.cfg.setup;
+  D.cfg={name:$("#sName").value.trim(),type:selT,cur:$("#sCur").value,setup:true};
+  if(first&&$("#sDemo").value==="1"&&!D.items.length)D.items=pr().demo.map(d=>({id:uid(),name:d[0],price:d[1],stock:d[2]==null?null:d[2]}));
+  save();setupView();go("home");
+};
+
+/* records */
+const upd=()=>{$("#rSum").textContent=fmt(sum({qty:$("#rQty").value,price:$("#rPrice").value,disc:$("#rDisc").value}))};
+["rQty","rPrice","rDisc"].forEach(i=>$("#"+i).addEventListener("input",upd));
+$("#rName").addEventListener("input",e=>{const it=D.items.find(x=>x.name===e.target.value);if(it){$("#rPrice").value=it.price;upd()}});
+$("#rQ").addEventListener("input",render);
+$("#rDate").value=today();
+$("#rAdd").onclick=()=>{
+  const name=$("#rName").value.trim(),price=parseFloat($("#rPrice").value);
+  if(!name||isNaN(price)){$("#rName").focus();return}
+  const qty=parseFloat($("#rQty").value)||1,it=D.items.find(x=>x.name===name);
+  const r={id:uid(),name,client:$("#rClient").value.trim(),contact:$("#rContact").value.trim(),price,qty,disc:parseFloat($("#rDisc").value)||0,date:$("#rDate").value||today(),time:pr().time?$("#rTime").value:"",status:pr().st[0],paid:$("#rPaid").value==="1",created:Date.now()};
+  if(it){r.itemId=it.id;if(it.stock!=null)it.stock=Math.max(0,it.stock-qty)}
+  D.recs.push(r);
+  if(r.paid)D.cash.push({id:"r_"+r.id,type:"in",amount:sum(r),note:"Оплата: "+r.name+(r.client?" — "+r.client:""),date:today(),created:Date.now()});
+  ["rName","rClient","rContact","rPrice","rTime"].forEach(i=>$("#"+i).value="");$("#rQty").value=1;$("#rDisc").value=0;$("#rPaid").value="0";upd();save();
+};
+$("#rList").addEventListener("click",e=>{
+  const row=e.target.closest(".row");if(!row)return;const r=D.recs.find(x=>x.id===row.dataset.id);if(!r)return;
+  if(e.target.closest("[data-del]")){
+    const it=D.items.find(x=>x.id===r.itemId);if(it&&it.stock!=null)it.stock+=+r.qty||0;
+    D.recs=D.recs.filter(x=>x!==r);D.cash=D.cash.filter(c=>c.id!=="r_"+r.id);save();
+  }else if(e.target.closest("[data-pay]")){
+    r.paid=!r.paid;D.cash=D.cash.filter(c=>c.id!=="r_"+r.id);
+    if(r.paid)D.cash.push({id:"r_"+r.id,type:"in",amount:sum(r),note:"Оплата: "+r.name+(r.client?" — "+r.client:""),date:today(),created:Date.now()});
+    save();
+  }
+});
+$("#rList").addEventListener("change",e=>{if(!e.target.matches("[data-st]"))return;const r=D.recs.find(x=>x.id===e.target.closest(".row").dataset.id);if(r){r.status=e.target.value;save()}});
+
+/* catalog */
+$("#iAdd").onclick=()=>{
+  const name=$("#iName").value.trim(),price=parseFloat($("#iPrice").value),st=parseFloat($("#iStock").value);
+  if(!name||isNaN(price)){$("#iName").focus();return}
+  D.items.push({id:uid(),name,price,stock:pr().stock&&!isNaN(st)?st:null});
+  $("#iName").value="";$("#iPrice").value="";$("#iStock").value="";save();
+};
+$("#iList").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(b){D.items=D.items.filter(x=>x.id!==b.closest(".row").dataset.id);save()}});
+
+/* cash */
+$("#cAdd").onclick=()=>{
+  const amount=parseFloat($("#cAmt").value);if(isNaN(amount)||amount<=0){$("#cAmt").focus();return}
+  D.cash.push({id:uid(),type:$("#cType").value,amount,note:$("#cNote").value.trim(),date:today(),created:Date.now()});
+  $("#cAmt").value="";$("#cNote").value="";save();
+};
+$("#cList").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(b){D.cash=D.cash.filter(x=>x.id!==b.closest(".row").dataset.id);save()}});
+
+/* backup */
+const msg=t=>{$("#bkMsg").textContent=t};
+$("#bkOut").onclick=()=>{
+  const txt=JSON.stringify(D);$("#bk").value=txt;
+  try{navigator.clipboard.writeText(txt).catch(()=>{})}catch(e){}
+  try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"application/json"}));a.download="ndwz-system-backup.json";a.click()}catch(e){}
+  msg("Копію створено: скопіюйте текст вище й збережіть у надійному місці.");
+};
+$("#bkIn").onclick=()=>{
+  try{const s=JSON.parse($("#bk").value);if(!s.cfg||!Array.isArray(s.recs))throw 0;
+    D={cfg:Object.assign({name:"",type:"other",cur:"₴",setup:true},s.cfg),items:s.items||[],recs:s.recs||[],cash:s.cash||[]};D.cfg.setup=true;save();setupView();msg("Дані відновлено.")}
+  catch(e){msg("Не вдалося прочитати копію. Перевірте, що вставлено весь текст.")}
+};
+let sure=false;
+$("#bkReset").onclick=e=>{
+  if(!sure){sure=true;e.target.textContent="Точно стерти? Натисніть ще раз";setTimeout(()=>{sure=false;e.target.textContent="Стерти всі дані"},4000);return}
+  D={cfg:{name:"",type:"other",cur:"₴",setup:false},items:[],recs:[],cash:[]};save();sure=false;e.target.textContent="Стерти всі дані";setupView();go("set");
+};
+
+/* ===== доступи ===== */
+const AK="ndwz_access_local",SK="ndwz_session";
+let REMOTE=null,ME=null,fails=0,lockUntil=0,CRED="";
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+const rnd=n=>hex(crypto.getRandomValues(new Uint8Array(n)));
+async function derive(pass,salt){
+  const te=new TextEncoder(),k=await crypto.subtle.importKey("raw",te.encode(pass),"PBKDF2",false,["deriveBits"]);
+  return hex(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:te.encode(salt),iterations:100000},k,256));
+}
+const getLocal=()=>{try{const x=JSON.parse(localStorage.getItem(AK)||"null");return x&&Array.isArray(x.users)?x:{v:1,users:[]}}catch(e){return{v:1,users:[]}}};
+const setLocal=l=>{try{localStorage.setItem(AK,JSON.stringify(l))}catch(e){}};
+async function loadRemote(){try{const r=await fetch("access.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return null;const j=await r.json();return j&&Array.isArray(j.users)?j:null}catch(e){return null}}
+const norm=l=>JSON.stringify([...(l.users||[])].map(u=>[u.login,u.role,u.salt,u.hash]).sort((a,b)=>a[0].localeCompare(b[0])));
+function pool(){
+  const loc=getLocal().users,rem=REMOTE?REMOTE.users:[];
+  if(!rem.length)return loc;
+  return [...rem,...loc.filter(u=>u.role==="owner"&&!rem.some(r=>r.login===u.login))];
+}
+const findU=login=>pool().find(u=>u.login.toLowerCase()===login.toLowerCase());
+const okLogin=l=>/^[A-Za-z0-9_.-]{3,32}$/.test(l);
+const genPass=()=>{const a="abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";let r="";crypto.getRandomValues(new Uint8Array(10)).forEach(x=>r+=a[x%a.length]);return r};
+
+function authView(){
+  const first=!pool().length;
+  $("#aT").textContent=first?"Акаунт власника":"Вхід";
+  $("#aP").textContent=first?"Перший запуск. Придумайте логін і пароль власника — ними ви керуватимете доступами.":"Введіть логін і пароль, які видав власник системи.";
+  $("#aGo").textContent=first?"Створити та увійти":"Увійти";
+  $("#aPass").autocomplete=first?"new-password":"current-password";
+}
+async function doAuth(){
+  const login=$("#aLogin").value.trim(),pass=$("#aPass").value,m=t=>{$("#aMsg").textContent=t};
+  if(!login||!pass)return m("Введіть логін і пароль.");
+  if(Date.now()<lockUntil)return m("Забагато спроб. Зачекайте пів хвилини.");
+  if(!window.crypto||!crypto.subtle)return m("Браузер не підтримує безпечний вхід. Відкрийте сторінку через https.");
+  $("#aGo").disabled=true;
+  try{
+    if(!pool().length){
+      if(!okLogin(login))return m("Логін: 3–32 символи — латиниця, цифри, _ . -");
+      if(pass.length<6)return m("Пароль має бути не коротшим за 6 символів.");
+      const salt=rnd(16),l=getLocal();l.users.push({login,role:"owner",salt,hash:await derive(pass,salt)});setLocal(l);
+      return enter(login,"owner");
+    }
+    const u=findU(login);
+    if(!u||await derive(pass,u.salt)!==u.hash){if(++fails>=5){lockUntil=Date.now()+3e4;fails=0}return m("Невірний логін або пароль.")}
+    fails=0;enter(u.login,u.role);
+  }finally{$("#aGo").disabled=false}
+}
+$("#aGo").onclick=doAuth;
+$("#aPass").addEventListener("keydown",e=>{if(e.key==="Enter")doAuth()});
+$("#aLogin").addEventListener("keydown",e=>{if(e.key==="Enter")$("#aPass").focus()});
+
+function enter(login,role){
+  ME={login,role};try{localStorage.setItem(SK,JSON.stringify(ME))}catch(e){}
+  $("#aPass").value="";$("#aMsg").textContent="";
+  document.body.classList.remove("locked");
+  loadData(login,role);
+  $("#whoT").textContent=login+" · "+(role==="owner"?"Власник":"Підприємець");
+  if(role==="owner"){const l=getLocal();if(!l.users.length&&REMOTE&&REMOTE.users.length)setLocal({v:1,users:REMOTE.users});$("#uPass").value=genPass();drawAcc()}
+  render();upd();setupView();go(D.cfg.setup?"home":"set");
+}
+function leave(t){ME=null;try{localStorage.removeItem(SK)}catch(e){}document.body.classList.add("locked");authView();$("#aMsg").textContent=t||"";scrollTo(0,0)}
+$("#logout").onclick=()=>leave();
+async function recheck(){
+  if(!ME)return;
+  const r=await loadRemote();if(r)REMOTE=r;
+  if(!REMOTE||!REMOTE.users.length)return;
+  if(!pool().some(x=>x.login===ME.login&&x.role===ME.role))leave("Доступ закрито власником.");
+}
+setInterval(recheck,12e4);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)recheck()});
+
+/* панель власника */
+const note=t=>{$("#uMsg").textContent=t};
+function drawAcc(){
+  const l=getLocal(),pub=!!REMOTE&&norm(REMOTE)===norm(l);
+  $("#uList").innerHTML=l.users.length?l.users.map(u=>`<div class="row" data-l="${esc(u.login)}"><div class="main"><b>${esc(u.login)}</b>${ME&&u.login===ME.login?"<small>це ви</small>":""}</div><span class="tag">${u.role==="owner"?"Власник":"Підприємець"}</span><button class="pill unpaid" data-rm>Видалити доступ</button></div>`).join(""):`<div class="empty">Доступів ще немає</div>`;
+  $("#pubJ").value=JSON.stringify(l,null,1);
+  $("#pubS").textContent=pub?"✅ Список збігається з опублікованим access.json — усе актуально.":"⚠️ Є неопубліковані зміни: покупці побачать їх, лише коли ви оновите access.json у GitHub. Видалений доступ діятиме до цього моменту.";
+}
+$("#uGen").onclick=()=>{$("#uPass").value=genPass()};
+$("#uAdd").onclick=async()=>{
+  const login=$("#uLogin").value.trim(),pass=$("#uPass").value.trim()||genPass(),role=$("#uRole").value,l=getLocal();
+  if(!okLogin(login))return note("Логін: 3–32 символи — латиниця, цифри, _ . -");
+  if(l.users.some(u=>u.login.toLowerCase()===login.toLowerCase()))return note("Такий логін уже існує.");
+  if(pass.length<6)return note("Пароль має бути не коротшим за 6 символів.");
+  const salt=rnd(16);l.users.push({login,role,salt,hash:await derive(pass,salt)});setLocal(l);
+  CRED="Програма: "+location.href.split("#")[0].split("?")[0]+"\nЛогін: "+login+"\nПароль: "+pass;
+  note("");$("#uNew").textContent="Доступ створено. Пароль видно лише зараз — скопіюйте й передайте покупцю:\n\n"+CRED;
+  $("#uNew").classList.remove("hid");$("#uCopy").classList.remove("hid");
+  $("#uLogin").value="";$("#uPass").value=genPass();drawAcc();
+};
+const copy=async(t,ok)=>{try{await navigator.clipboard.writeText(t);note(ok)}catch(e){note("Не вдалося скопіювати автоматично — виділіть текст і скопіюйте вручну.")}};
+$("#uCopy").onclick=()=>copy(CRED,"Дані скопійовано.");
+$("#pubCopy").onclick=()=>copy($("#pubJ").value,"access.json скопійовано — вставте його у файл на GitHub.");
+$("#uList").onclick=e=>{
+  const b=e.target.closest("[data-rm]");if(!b)return;
+  const lg=b.closest(".row").dataset.l,l=getLocal(),u=l.users.find(x=>x.login===lg);if(!u)return;
+  if(lg===ME.login)return note("Власний акаунт видалити не можна.");
+  if(u.role==="owner"&&l.users.filter(x=>x.role==="owner").length<2)return note("Має лишитися хоча б один власник.");
+  if(!b.dataset.sure){b.dataset.sure="1";b.textContent="Підтвердити?";setTimeout(()=>{b.dataset.sure="";b.textContent="Видалити доступ"},4000);return}
+  l.users=l.users.filter(x=>x.login!==lg);setLocal(l);drawAcc();
+  note("Доступ «"+lg+"» видалено зі списку. Опублікуйте access.json, щоб він перестав діяти. Дані покупця лишаються на його пристрої.");
+};
+
+async function boot(){
+  REMOTE=await loadRemote();
+  let ss=null;try{ss=JSON.parse(localStorage.getItem(SK)||"null")}catch(e){}
+  if(ss&&ss.login){
+    const u=pool().find(x=>x.login===ss.login&&x.role===ss.role);
+    if(u){enter(u.login,u.role);return}
+    authView();$("#aMsg").textContent="Доступ закрито або сесія завершилась.";return;
+  }
+  authView();
+}
+boot();
+</script>
+</body>
+</html>
