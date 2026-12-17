@@ -11,18 +11,6 @@
   "contact": "sany0kkkkk"
  },
  "partners": [],
- "invites": [
-  {
-   "login": "test",
-   "note": "Test",
-   "created": "2026-12-17",
-   "until": "",
-   "np": 0,
-   "rev": 0,
-   "ref": "",
-   "salt": "52751e22046efb89756af6e84a9beb71",
-   "hash": "23255e1be084f129e30a7125b7a1a8608e2230bdac998807679454c5d8f8de01"
-  }
- ],
- "rev": 2
+ "invites": [],
+ "rev": 3
 }
