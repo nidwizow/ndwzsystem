@@ -2,8 +2,8 @@
  "v": 3,
  "owner": {
   "login": "nidwizow",
-  "salt": "9250ea018e9af33d277a318233de0f20",
-  "hash": "30349ecba519e067359352f5b10eb6fc6f604417097ab1937872ce812482fba2"
+  "salt": "ac344904a5eafb92d6972fdfb257fc54",
+  "hash": "258409da743434dc8e481ee06a00d6f6809d37e4f2e859b14363fbb7c4e184eb"
  },
  "settings": {
   "price": 399,
@@ -12,5 +12,5 @@
  },
  "partners": [],
  "invites": [],
- "rev": 3
+ "rev": 4
 }
