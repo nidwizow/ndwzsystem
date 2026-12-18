@@ -12,19 +12,6 @@
   "contact": "sany0kkkkk"
  },
  "partners": [],
- "invites": [
-  {
-   "login": "test",
-   "plan": "pro",
-   "note": "test",
-   "created": "2026-12-19",
-   "until": "2027-01-19",
-   "np": 1,
-   "rev": 399,
-   "ref": "",
-   "salt": "f5deececd96ce57c55d328296837026e",
-   "hash": "f628ac12fffb809b64b5d23f07acd3f5fa80048dfe99aa26cf73c817cccb03c5"
-  }
- ],
- "rev": 8
+ "invites": [],
+ "rev": 9
 }
